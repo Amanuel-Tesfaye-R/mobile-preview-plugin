@@ -1,9 +1,20 @@
-# Mobile Preview Plugin
+<p align="center">
+  <img src="./assets/banner.png" alt="Mobile Preview Plugin Banner" width="100%" />
+</p>
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-black.svg)](./LICENSE)
-[![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero-22c55e.svg)](#project-structure)
-[![Devices](https://img.shields.io/badge/Devices-8%20Frames-60a5fa.svg)](#supported-devices)
-[![AI Agent Ready](https://img.shields.io/badge/AI%20Agents-llms.txt%20%2B%20AGENTS.md-7c3aed.svg)](./llms.txt)
+<p align="center">
+  <img src="./assets/logo.png" alt="Mobile Preview Logo" width="72" height="72" />
+</p>
+
+<h1 align="center">Mobile Preview Plugin</h1>
+
+<p align="center">
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-black.svg" alt="MIT License" /></a>
+  <a href="#install-in-5-seconds"><img src="https://img.shields.io/badge/npm-antigravity--mobile--preview-cb3837.svg" alt="npm package" /></a>
+  <a href="#project-structure"><img src="https://img.shields.io/badge/Dependencies-Zero-22c55e.svg" alt="Zero Dependencies" /></a>
+  <a href="#supported-devices"><img src="https://img.shields.io/badge/Devices-8%20Frames-60a5fa.svg" alt="8 Device Frames" /></a>
+  <a href="./llms.txt"><img src="https://img.shields.io/badge/AI%20Agents-llms.txt%20%2B%20AGENTS.md-7c3aed.svg" alt="AI Agent Ready" /></a>
+</p>
 
 A sleek, zero-dependency **mobile device frame previewer plugin** for the **Antigravity desktop app** side pane. Preview any `localhost` dev server (Next.js, Vite, Astro, React, Tailwind) or live HTTPS app inside realistic **iPhone 16, iPhone 15 Pro Max (Dynamic Island), Galaxy S24 Ultra, Pixel 9 Pro, and iPad Mini** frames without leaving your workspace.
 
@@ -11,7 +22,19 @@ A sleek, zero-dependency **mobile device frame previewer plugin** for the **Anti
 
 ## Install in 5 Seconds
 
-### Option A: Ask Your AI Agent
+### Option A: One-Command Install via `npx` (Recommended)
+
+```bash
+npx antigravity-mobile-preview
+```
+
+Or install directly from GitHub via `npx`:
+
+```bash
+npx github:Amanuel-Tesfaye-R/mobile-preview-plugin
+```
+
+### Option B: Ask Your AI Agent
 Paste this prompt into your AI coding agent:
 
 ```text
@@ -20,7 +43,7 @@ Install the Mobile Preview plugin from https://github.com/Amanuel-Tesfaye-R/mobi
 
 > This repository includes [`llms.txt`](./llms.txt), [`AGENTS.md`](./AGENTS.md), and a bundled [`skills/mobile-preview/SKILL.md`](./skills/mobile-preview/SKILL.md) so AI agents can automatically install, update, and guide you through using it.
 
-### Option B: One-Line Terminal Install
+### Option C: One-Line Terminal Script
 
 **Windows (PowerShell):**
 ```powershell
@@ -32,7 +55,7 @@ irm https://raw.githubusercontent.com/Amanuel-Tesfaye-R/mobile-preview-plugin/ma
 curl -fsSL https://raw.githubusercontent.com/Amanuel-Tesfaye-R/mobile-preview-plugin/main/install.sh | bash
 ```
 
-### Option C: Manual Git Clone
+### Option D: Manual Git Clone
 
 ```bash
 git clone https://github.com/Amanuel-Tesfaye-R/mobile-preview-plugin.git ~/.gemini/config/plugins/mobile-preview

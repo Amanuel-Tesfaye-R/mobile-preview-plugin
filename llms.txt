@@ -11,6 +11,14 @@
 - License: MIT
 
 ## One-Command Install
+- Cross-platform (npx):
+  ```bash
+  npx antigravity-mobile-preview
+  ```
+- Cross-platform (GitHub npx):
+  ```bash
+  npx github:Amanuel-Tesfaye-R/mobile-preview-plugin
+  ```
 - Windows (PowerShell):
   ```powershell
   irm https://raw.githubusercontent.com/Amanuel-Tesfaye-R/mobile-preview-plugin/main/install.ps1 | iex

@@ -1,0 +1,53 @@
+{
+  "name": "antigravity-mobile-preview",
+  "version": "1.1.0",
+  "description": "Live mobile device frame previewer plugin (iPhone 16, Dynamic Island, Galaxy S24 Ultra, Pixel 9 Pro, iPad Mini) for the Antigravity desktop app side pane.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Amanuel Tesfaye",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Amanuel-Tesfaye-R/mobile-preview-plugin.git"
+  },
+  "homepage": "https://github.com/Amanuel-Tesfaye-R/mobile-preview-plugin#readme",
+  "bugs": {
+    "url": "https://github.com/Amanuel-Tesfaye-R/mobile-preview-plugin/issues"
+  },
+  "bin": {
+    "antigravity-mobile-preview": "./bin/cli.mjs",
+    "mobile-preview-plugin": "./bin/cli.mjs"
+  },
+  "files": [
+    "bin/",
+    "plugin.json",
+    "sidecars/",
+    "skills/",
+    "assets/",
+    "llms.txt",
+    "AGENTS.md",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "antigravity",
+    "antigravity-plugin",
+    "mobile-preview",
+    "device-frames",
+    "iphone-16",
+    "iphone-15-pro-max",
+    "dynamic-island",
+    "mobile-simulator",
+    "phone-frame",
+    "mobile-emulator",
+    "webframe",
+    "responsive-design",
+    "localhost-preview",
+    "nextjs-preview",
+    "vite-preview",
+    "sidecar-plugin",
+    "ai-agent-plugin"
+  ]
+}
