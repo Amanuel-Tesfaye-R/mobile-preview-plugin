@@ -125,6 +125,17 @@ mobile-preview-plugin/
 
 ---
 
+## Searchable Keywords & Use Cases
+
+Built for anyone looking for:
+- **Antigravity app mobile preview** (side-pane phone previewer outside the IDE)
+- **iPhone 16 / iPhone 15 Pro Max Dynamic Island preview** inside your coding workspace
+- **WebFrame Pro style mobile frame** for `localhost:3000`, `localhost:5173`, Next.js, Vite, React, and Tailwind CSS
+- **Responsive mobile simulator & phone mockup** with Galaxy S24 Ultra, Pixel 9 Pro, iPhone SE, and iPad Mini viewports
+- **AI-agent installable plugin** with `llms.txt`, `AGENTS.md`, and bundled `SKILL.md`
+
+---
+
 ## License
 
 MIT License. See [LICENSE](./LICENSE).

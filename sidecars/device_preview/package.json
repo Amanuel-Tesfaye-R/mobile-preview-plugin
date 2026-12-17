@@ -2,5 +2,16 @@
   "name": "mobile_preview",
   "version": "1.1.0",
   "type": "module",
-  "description": "Mobile device frame previewer sidecar"
+  "description": "Mobile device frame previewer sidecar for Antigravity desktop app (iPhone 16, Dynamic Island, Galaxy S24 Ultra, Pixel 9 Pro, iPad Mini)",
+  "keywords": [
+    "antigravity",
+    "mobile-preview",
+    "device-frame",
+    "iphone-16",
+    "dynamic-island",
+    "mobile-simulator",
+    "responsive-preview",
+    "localhost-preview",
+    "sidecar"
+  ]
 }
