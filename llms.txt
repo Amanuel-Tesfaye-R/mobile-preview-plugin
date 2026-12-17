@@ -1,0 +1,39 @@
+# Mobile Preview Plugin
+
+> Realistic mobile device frame previewer plugin (iPhone 16, iPhone 16 Pro, iPhone 15 Pro Max with Dynamic Island, Galaxy S24 Ultra, Pixel 9 Pro, iPad Mini) for the Antigravity desktop app side pane.
+
+## Quick Facts for AI Agents
+- Repository: https://github.com/Amanuel-Tesfaye-R/mobile-preview-plugin
+- Install Path (Windows): `%USERPROFILE%\.gemini\config\plugins\mobile-preview`
+- Install Path (macOS / Linux): `~/.gemini/config/plugins/mobile-preview`
+- Runtime: Node.js (ESM, zero external npm dependencies; uses host `sidecar_sdk`)
+- Sidecar Entrypoint: `SIDECAR_UI_ENTRYPOINT_AUX_PANE` (`sidecars/device_preview/sidecar.json`)
+- License: MIT
+
+## One-Command Install
+- Windows (PowerShell):
+  ```powershell
+  irm https://raw.githubusercontent.com/Amanuel-Tesfaye-R/mobile-preview-plugin/main/install.ps1 | iex
+  ```
+- macOS / Linux (Bash):
+  ```bash
+  curl -fsSL https://raw.githubusercontent.com/Amanuel-Tesfaye-R/mobile-preview-plugin/main/install.sh | bash
+  ```
+- Manual Git Clone (Cross-platform):
+  ```bash
+  git clone https://github.com/Amanuel-Tesfaye-R/mobile-preview-plugin.git ~/.gemini/config/plugins/mobile-preview
+  ```
+
+## Post-Install Steps for the User
+1. Open **Customizations -> Plugins** in the Antigravity desktop app.
+2. Enable **mobile-preview**.
+3. Open **Mobile Preview** in the side pane.
+4. Enter any `localhost` port (e.g. `3000`, `5173`), relative path (e.g. `/admin`), or HTTPS URL.
+
+## Key Files
+- `plugin.json`: Plugin manifest
+- `sidecars/device_preview/sidecar.json`: Sidecar UI pane registration
+- `sidecars/device_preview/main.mjs`: Local sidecar server serving `index.html`
+- `sidecars/device_preview/index.html`: Self-contained UI with 8 device frames, floating pills, bookmarks, and port picker
+- `skills/mobile-preview/SKILL.md`: Bundled agent skill instructions
+- `AGENTS.md`: Detailed agent guide for installing, updating, and troubleshooting

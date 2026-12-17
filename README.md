@@ -1,28 +1,69 @@
 # Mobile Preview Plugin
 
-A lightweight, realistic mobile device frame previewer plugin for the **Antigravity desktop app** side pane. Preview any `localhost` dev server or live HTTPS web app inside accurate iPhone, Galaxy, Pixel, and iPad frames without leaving your workspace.
+[![License: MIT](https://img.shields.io/badge/License-MIT-black.svg)](./LICENSE)
+[![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero-22c55e.svg)](#project-structure)
+[![Devices](https://img.shields.io/badge/Devices-8%20Frames-60a5fa.svg)](#supported-devices)
+[![AI Agent Ready](https://img.shields.io/badge/AI%20Agents-llms.txt%20%2B%20AGENTS.md-7c3aed.svg)](./llms.txt)
+
+A sleek, zero-dependency **mobile device frame previewer plugin** for the **Antigravity desktop app** side pane. Preview any `localhost` dev server (Next.js, Vite, Astro, React, Tailwind) or live HTTPS app inside realistic **iPhone 16, iPhone 15 Pro Max (Dynamic Island), Galaxy S24 Ultra, Pixel 9 Pro, and iPad Mini** frames without leaving your workspace.
+
+---
+
+## Install in 5 Seconds
+
+### Option A: Ask Your AI Agent
+Paste this prompt into your AI coding agent:
+
+```text
+Install the Mobile Preview plugin from https://github.com/Amanuel-Tesfaye-R/mobile-preview-plugin
+```
+
+> This repository includes [`llms.txt`](./llms.txt), [`AGENTS.md`](./AGENTS.md), and a bundled [`skills/mobile-preview/SKILL.md`](./skills/mobile-preview/SKILL.md) so AI agents can automatically install, update, and guide you through using it.
+
+### Option B: One-Line Terminal Install
+
+**Windows (PowerShell):**
+```powershell
+irm https://raw.githubusercontent.com/Amanuel-Tesfaye-R/mobile-preview-plugin/main/install.ps1 | iex
+```
+
+**macOS / Linux:**
+```bash
+curl -fsSL https://raw.githubusercontent.com/Amanuel-Tesfaye-R/mobile-preview-plugin/main/install.sh | bash
+```
+
+### Option C: Manual Git Clone
+
+```bash
+git clone https://github.com/Amanuel-Tesfaye-R/mobile-preview-plugin.git ~/.gemini/config/plugins/mobile-preview
+```
+
+### Enable the Plugin
+1. Open **Customizations -> Plugins** in the Antigravity desktop app.
+2. Toggle **mobile-preview** to **On**.
+3. Open **Mobile Preview** from the side pane toggle.
 
 ---
 
 ## Features
 
-- **Minimal Floating Toolbar**: Pure black canvas (with a one-click light stage toggle) and two compact floating glass control pills.
-- **Realistic Device Frames**: Accurate screen dimensions, rounded bezels, Dynamic Island, notch, punch-hole camera, live clock, vector cellular/Wi-Fi/battery status icons, and home indicator.
+- **Minimal Floating Toolbar**: Pure black canvas (with a one-click light stage toggle) and two compact floating dark-glass control pills.
+- **Realistic Device Hardware**: Precision hairline bezels, Dynamic Island with camera lens, notch, punch-hole camera, live clock, crisp vector signal/Wi-Fi/battery icons, and home indicator.
 - **Smart Address Bar**:
   - Enter a full URL (`https://example.com`)
   - Enter a port number directly (`3000` -> `http://localhost:3000`)
-  - Enter a relative path (`/settings` or `/admin`) to jump within the current site
-  - Back, Forward, and Reload controls
-- **Quick Port Picker (Gear Icon)**: One-click presets for common dev ports (`:3000`, `:5173`, `:4321`, `:8080`) plus a custom port input.
-- **Saved Bookmarks (Globe Icon)**: Save frequently previewed live URLs locally in your browser storage.
-- **Responsive Stage Controls**: Auto-fit zoom (or fixed `50%` to `115%`), Portrait/Landscape rotation, and Power standby mode.
+  - Enter a relative path (`/admin` or `/settings`) to jump within the current site
+  - Back, Forward, and Reload navigation
+- **Quick Port Picker (Gear Icon)**: One-click presets for `:3000`, `:5173`, `:4321`, `:8080`, plus a custom port input.
+- **Saved Bookmarks (Globe Icon)**: Bookmark your live deployments locally in browser storage.
+- **Stage Controls**: Auto-fit zoom (or fixed `50%` to `115%`), Portrait/Landscape rotation, and Power standby mode.
 - **Zero External Dependencies**: Pure HTML/CSS/JS sidecar served via Node.js and `sidecar_sdk`.
 
 ---
 
 ## Supported Devices
 
-| Device | Resolution (px) | Top Cutout |
+| Device | Viewport (px) | Hardware Cutout |
 | :--- | :--- | :--- |
 | **iPhone 16** (default) | `393 x 852` | Dynamic Island |
 | **iPhone 16 Pro** | `402 x 874` | Dynamic Island |
@@ -35,42 +76,16 @@ A lightweight, realistic mobile device frame previewer plugin for the **Antigrav
 
 ---
 
-## Installation & Setup
-
-### 1. Clone into your plugins folder
-
-**Windows (PowerShell):**
-
-```powershell
-git clone https://github.com/Amanuel-Tesfaye-R/mobile-preview-plugin.git "$env:USERPROFILE\.gemini\config\plugins\mobile-preview"
-```
-
-**macOS / Linux:**
-
-```bash
-git clone https://github.com/Amanuel-Tesfaye-R/mobile-preview-plugin.git ~/.gemini/config/plugins/mobile-preview
-```
-
-### 2. Enable the plugin
-
-1. Open **Customizations -> Plugins** in the Antigravity desktop app.
-2. Locate **mobile-preview** and toggle it **On**.
-3. Open **Mobile Preview** from the side pane toggle in the top bar.
-
-> **Tip:** After editing `index.html` locally, click inside the Mobile Preview pane and press `Ctrl+R` (or `Cmd+R` on macOS, or right-click -> **Reload**) to refresh the pane UI.
-
----
-
 ## How to Use
 
 ### Top Control Pill
-1. **Device Dropdown (`IPHONE 16`)**: Switch between iPhone, Android, and iPad frames. The dimensions label below the phone updates live.
+1. **Device Dropdown (`IPHONE 16`)**: Switch between iPhone, Android, and iPad frames. The dimensions caption below the device updates live.
 2. **Zoom Dropdown (`Auto`)**: Automatically scales the device to fit your side pane height, or lock a manual scale (`50%` to `115%`).
-3. **Rotate**: Toggles Portrait and Landscape orientation.
-4. **Moon Icon**: Switches the stage background between pure black and light gray.
+3. **Rotate**: Switches between Portrait and Landscape orientation.
+4. **Moon Icon**: Toggles the stage background between pure black and light gray.
 5. **Power Icon**: Switches between your live preview and the clean standby screen.
 6. **Globe Icon**: Opens your saved URL bookmarks and lets you save the current URL with one click.
-7. **Gear Icon**: Opens quick localhost dev ports (`:3000`, `:5173`, `:4321`, `:8080`) or lets you open any custom port number.
+7. **Gear Icon**: Opens quick `localhost` dev ports (`:3000`, `:5173`, `:4321`, `:8080`) or lets you open any custom port.
 
 ### Address Bar Pill
 - Use **Back (`<`)**, **Forward (`>`)**, and **Reload (`↻`)** to navigate inside your preview.
@@ -83,13 +98,20 @@ git clone https://github.com/Amanuel-Tesfaye-R/mobile-preview-plugin.git ~/.gemi
 ```text
 mobile-preview-plugin/
 ├── plugin.json                        # Plugin manifest
+├── llms.txt                           # Machine-readable guide for AI agents
+├── AGENTS.md                          # Agent install & troubleshooting instructions
+├── install.ps1                        # Windows PowerShell one-line installer
+├── install.sh                         # macOS / Linux one-line installer
 ├── LICENSE                            # MIT License
 ├── README.md                          # Documentation
+├── skills/
+│   └── mobile-preview/
+│       └── SKILL.md                   # Bundled AI agent skill
 └── sidecars/
     └── device_preview/
-        ├── sidecar.json               # Sidecar UI entrypoint config (aux pane)
+        ├── sidecar.json               # Sidecar UI entrypoint (aux side pane)
         ├── package.json               # ESM package definition
-        ├── main.mjs                   # Node sidecar server (serves index.html)
+        ├── main.mjs                   # Node sidecar server
         └── index.html                 # Device frames, floating pills, and controls
 ```
 
@@ -97,9 +119,9 @@ mobile-preview-plugin/
 
 ## Troubleshooting
 
-- **Site refuses to connect inside the frame**: Some third-party sites send `X-Frame-Options: DENY` or strict `Content-Security-Policy: frame-ancestors 'none'` headers that block embedding in iframes. Your own `localhost` servers and deployed Next.js/React/Vite apps work out of the box.
-- **Login cookies not persisting inside the iframe**: Because the preview embeds external HTTPS origins inside an iframe, production session cookies should include `SameSite=None; Secure; Partitioned` if you test authentication against a remote HTTPS deployment inside the preview frame.
-- **Changes not showing after editing files**: Closing and reopening the side pane preserves the cached webview. Click inside the pane and press `Ctrl+R` (or right-click -> **Reload**).
+- **Site refuses to connect inside the frame**: Some third-party sites send `X-Frame-Options: DENY` or `Content-Security-Policy: frame-ancestors 'none'` headers that block embedding in iframes. Your own `localhost` servers and Next.js/React/Vite deployments work out of the box.
+- **Login cookies not persisting inside the iframe**: When previewing a remote HTTPS app inside an iframe, production session cookies should include `SameSite=None; Secure; Partitioned` and perform a hard redirect (`window.location.replace("/")`) after login.
+- **Local edits not showing up**: Closing and reopening the side pane preserves the cached webview. Click inside the Mobile Preview pane and press `Ctrl+R` (`Cmd+R` on macOS) or right-click -> **Reload**.
 
 ---
 
