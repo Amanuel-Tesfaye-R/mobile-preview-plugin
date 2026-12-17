@@ -68,6 +68,14 @@ git clone https://github.com/Amanuel-Tesfaye-R/mobile-preview-plugin.git ~/.gemi
 
 ---
 
+## Live Plugin Screenshot
+
+<p align="center">
+  <img src="./assets/preview-screenshot.png" alt="Mobile Preview Live Side-Pane Screenshot" width="380" />
+</p>
+
+---
+
 ## Features
 
 - **Minimal Floating Toolbar**: Pure black canvas (with a one-click light stage toggle) and two compact floating dark-glass control pills.
