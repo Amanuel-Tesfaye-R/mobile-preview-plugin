@@ -1,0 +1,21 @@
+{
+  "command": "node",
+  "args": ["main.mjs"],
+  "restart_policy": "always",
+  "display_name": "Mobile Preview",
+  "description": "Preview any live URL or localhost app inside realistic phone frames (iPhone 16, iPhone 15 Pro Max Dynamic Island, Galaxy S24 Ultra, Pixel 9 Pro, iPad Mini).",
+  "has_web_ui": true,
+  "agent_permissions": {
+    "allows_user_interactions": true
+  },
+  "ui_config": {
+    "display_name": "Mobile Preview",
+    "views": [
+      {
+        "path": "/",
+        "entrypoint": "SIDECAR_UI_ENTRYPOINT_AUX_PANE",
+        "title": "Mobile Preview"
+      }
+    ]
+  }
+}

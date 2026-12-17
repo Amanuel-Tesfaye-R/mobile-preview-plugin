@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mobile Preview</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --canvas-bg: #000000;
+      --pill-bg: #141416;
+      --pill-bg-2: #111113;
+      --pill-border: rgba(255, 255, 255, 0.11);
+      --pill-hover: rgba(255, 255, 255, 0.08);
+      --input-bg: #0a0a0c;
+      --text: #f4f4f5;
+      --muted: #8a8a93;
+      --blue: #60a5fa;
+      --green: #22c55e;
+      --bezel-outer: #52525b;
+      --bezel-inner: #050506;
+      --screen-status-bg: #ffffff;
+      --screen-status-fg: #09090b;
+    }
+    body.light-canvas {
+      --canvas-bg: #f1f2f5;
+      --pill-bg: #ffffff;
+      --pill-bg-2: #ffffff;
+      --pill-border: rgba(0, 0, 0, 0.1);
+      --pill-hover: rgba(0, 0, 0, 0.05);
+      --input-bg: #f4f4f6;
+      --text: #18181b;
+      --muted: #71717a;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background: var(--canvas-bg);
+      color: var(--text);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow: hidden;
+      transition: background 180ms ease;
+    }
+
+    /* Floating Top Control Pills */
+    .controls-stack {
+      position: relative;
+      z-index: 40;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      padding: 12px 12px 6px;
+      width: 100%;
+      flex-shrink: 0;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--pill-bg);
+      border: 1px solid var(--pill-border);
+      border-radius: 999px;
+      padding: 4px 8px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      max-width: 100%;
+    }
+    .pill-url {
+      background: var(--pill-bg-2);
+      padding: 4px 6px;
+      width: min(350px, calc(100vw - 24px));
+      gap: 4px;
+    }
+
+    /* Compact Selectors inside Top Pill */
+    .select-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+    .device-select {
+      appearance: none;
+      background: transparent;
+      color: var(--text);
+      border: none;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 4px 20px 4px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      outline: none;
+    }
+    .device-select:hover { background: var(--pill-hover); }
+    .device-select option {
+      background: #18181b;
+      color: #f4f4f5;
+      text-transform: none;
+      font-weight: 500;
+    }
+    .zoom-select {
+      appearance: none;
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 18px 3px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      outline: none;
+    }
+    body.light-canvas .zoom-select {
+      background: rgba(0, 0, 0, 0.06);
+      border-color: rgba(0, 0, 0, 0.08);
+    }
+    .zoom-select option {
+      background: #18181b;
+      color: #f4f4f5;
+    }
+    .chev {
+      position: absolute;
+      right: 6px;
+      pointer-events: none;
+      color: var(--muted);
+    }
+
+    /* Icon Buttons */
+    .icon-btn {
+      width: 26px;
+      height: 26px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 120ms, color 120ms;
+      flex-shrink: 0;
+    }
+    .icon-btn:hover {
+      background: var(--pill-hover);
+      color: var(--text);
+    }
+    .icon-btn.active {
+      color: var(--text);
+      background: var(--pill-hover);
+    }
+    .icon-btn.globe {
+      color: var(--blue);
+    }
+    .icon-btn.globe:hover {
+      background: rgba(96, 165, 250, 0.14);
+      color: #93c5fd;
+    }
+    .icon-btn:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    /* Address Bar Input */
+    .url-box {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--input-bg);
+      border: 1px solid var(--pill-border);
+      border-radius: 999px;
+      padding: 0 10px;
+      height: 26px;
+    }
+    .url-box:focus-within {
+      border-color: rgba(96, 165, 250, 0.55);
+    }
+    .lock-icon {
+      color: var(--green);
+      flex-shrink: 0;
+    }
+    .url-input {
+      flex: 1;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      font-size: 11.5px;
+      outline: none;
+      font-family: inherit;
+    }
+    .url-input::placeholder {
+      color: var(--muted);
+    }
+
+    /* Floating Popovers */
+    .popover {
+      position: absolute;
+      top: 52px;
+      background: #18181b;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: 14px;
+      padding: 8px;
+      width: 260px;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.65);
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      z-index: 60;
+      color: #f4f4f5;
+    }
+    .popover.open { display: flex; }
+    .pop-title {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #71717a;
+      padding: 4px 8px 2px;
+    }
+    .pop-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: #e4e4e7;
+      font-size: 12px;
+      padding: 7px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+      text-align: left;
+      transition: background 120ms;
+    }
+    .pop-item:hover { background: rgba(255, 255, 255, 0.08); }
+    .pop-sub {
+      font-size: 10.5px;
+      color: #71717a;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 120px;
+    }
+    .pop-empty {
+      font-size: 11.5px;
+      color: #71717a;
+      padding: 6px 9px;
+    }
+    .pop-action {
+      margin-top: 4px;
+      padding: 7px 9px;
+      border-radius: 8px;
+      border: 1px dashed rgba(255, 255, 255, 0.16);
+      background: transparent;
+      color: #93c5fd;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+    }
+    .pop-action:hover { background: rgba(96, 165, 250, 0.12); }
+    .port-form {
+      display: flex;
+      gap: 6px;
+      padding: 4px 4px 2px;
+    }
+    .port-input {
+      flex: 1;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #09090b;
+      color: #f4f4f5;
+      padding: 0 9px;
+      font-size: 12px;
+      outline: none;
+    }
+    .port-go {
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: none;
+      background: #2563eb;
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .port-go:hover { background: #3b82f6; }
+
+    /* Main Stage */
+    .stage {
+      flex: 1;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: auto;
+      padding: 8px 16px 14px;
+      position: relative;
+    }
+    .device-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform-origin: center center;
+      transition: transform 180ms ease;
+    }
+
+    /* Ultra-clean Hardware Frame */
+    .device-frame {
+      position: relative;
+      padding: 10px;
+      background: var(--bezel-inner);
+      border: 1.75px solid var(--bezel-outer);
+      box-shadow:
+        0 28px 80px rgba(0, 0, 0, 0.72),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+      transition: width 200ms ease, height 200ms ease, border-radius 200ms ease;
+    }
+    .screen {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: #ffffff;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Realistic Status Bar */
+    .status-bar {
+      height: 44px;
+      padding: 6px 26px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--screen-status-fg);
+      background: var(--screen-status-bg);
+      position: relative;
+      flex-shrink: 0;
+      user-select: none;
+    }
+    .status-icons {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--screen-status-fg);
+    }
+    .status-icons svg {
+      display: block;
+      flex-shrink: 0;
+    }
+
+    /* Dynamic Island / Notch / Punch-hole */
+    .dynamic-island {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 106px;
+      height: 27px;
+      background: #000000;
+      border-radius: 999px;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 10px;
+    }
+    .island-lens {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #23334c, #05070c 72%);
+      border: 1px solid #18202c;
+    }
+    .notch {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 136px;
+      height: 25px;
+      background: #000000;
+      border-radius: 0 0 16px 16px;
+      z-index: 20;
+    }
+    .punch-hole {
+      position: absolute;
+      top: 11px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 12px;
+      height: 12px;
+      background: #05070a;
+      border-radius: 50%;
+      z-index: 20;
+    }
+
+    /* Iframe & Standby Screen */
+    .viewport-area {
+      flex: 1;
+      position: relative;
+      display: flex;
+      background: #ffffff;
+    }
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #ffffff;
+    }
+    .standby {
+      position: absolute;
+      inset: 0;
+      background: #ffffff;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 32px;
+      gap: 10px;
+      color: #a1a1aa;
+    }
+    .standby.visible { display: flex; }
+    .standby-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #d4d4d8;
+      margin-top: 6px;
+    }
+    .standby-sub {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #c4c4cc;
+    }
+    .standby-hint {
+      font-size: 11.5px;
+      line-height: 1.5;
+      color: #a1a1aa;
+      max-width: 240px;
+    }
+    .standby-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .standby-chip {
+      border: 1px solid #e4e4e7;
+      background: #fafafa;
+      color: #3f3f46;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .standby-chip:hover {
+      border-color: #a1a1aa;
+      background: #f4f4f5;
+    }
+
+    .home-bar {
+      position: absolute;
+      bottom: 7px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 126px;
+      height: 4.5px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.34);
+      pointer-events: none;
+      z-index: 20;
+    }
+
+    /* Dimensions caption below phone */
+    .dim-caption {
+      margin-top: 10px;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      letter-spacing: 0.02em;
+      user-select: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="controls-stack">
+    <!-- Top Floating Pill -->
+    <div class="pill">
+      <div class="select-wrap">
+        <select id="deviceSelect" class="device-select" aria-label="Device model">
+          <option value="iphone16" selected>iPhone 16</option>
+          <option value="iphone16p">iPhone 16 Pro</option>
+          <option value="iphone15pm">iPhone 15 Pro Max</option>
+          <option value="iphone14">iPhone 14</option>
+          <option value="iphonese">iPhone SE</option>
+          <option value="s24u">Galaxy S24 Ultra</option>
+          <option value="pixel9p">Pixel 9 Pro</option>
+          <option value="ipadmini">iPad Mini</option>
+        </select>
+        <svg class="chev" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+      </div>
+
+      <div class="select-wrap">
+        <select id="zoomSelect" class="zoom-select" aria-label="Zoom level">
+          <option value="auto" selected>Auto</option>
+          <option value="50">50%</option>
+          <option value="75">75%</option>
+          <option value="85">85%</option>
+          <option value="100">100%</option>
+          <option value="115">115%</option>
+        </select>
+        <svg class="chev" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+      </div>
+
+      <button type="button" class="icon-btn" id="rotateBtn" title="Rotate Portrait / Landscape">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+      </button>
+
+      <button type="button" class="icon-btn" id="themeBtn" title="Toggle Dark / Light Stage">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      </button>
+
+      <button type="button" class="icon-btn" id="powerBtn" title="Power On / Standby">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.77.04"/></svg>
+      </button>
+
+      <button type="button" class="icon-btn globe" id="globeBtn" title="Saved Sites & Bookmarks">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+      </button>
+
+      <button type="button" class="icon-btn" id="gearBtn" title="Localhost Ports">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+      </button>
+    </div>
+
+    <!-- Second Floating Pill: Address Bar -->
+    <form class="pill pill-url" id="urlForm">
+      <button type="button" class="icon-btn" id="backBtn" title="Back" disabled>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+      <button type="button" class="icon-btn" id="fwdBtn" title="Forward" disabled>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+
+      <div class="url-box">
+        <svg class="lock-icon" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <input
+          class="url-input"
+          id="urlInput"
+          type="text"
+          spellcheck="false"
+          placeholder="Enter path (e.g. /admin) or URL"
+        />
+      </div>
+
+      <button type="button" class="icon-btn" id="reloadBtn" title="Reload">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+      </button>
+    </form>
+
+    <!-- Globe Popover: Saved Bookmarks -->
+    <div class="popover" id="globePop">
+      <div class="pop-title">Saved URLs</div>
+      <div id="bookmarkList"></div>
+      <button type="button" class="pop-action" id="saveBookmarkBtn">+ Save Current URL</button>
+    </div>
+
+    <!-- Gear Popover: Localhost Ports -->
+    <div class="popover" id="gearPop">
+      <div class="pop-title">Local Dev Ports</div>
+      <button type="button" class="pop-item" data-url="http://localhost:3000">
+        <span>Next.js / React</span>
+        <span class="pop-sub">:3000</span>
+      </button>
+      <button type="button" class="pop-item" data-url="http://localhost:5173">
+        <span>Vite Dev Server</span>
+        <span class="pop-sub">:5173</span>
+      </button>
+      <button type="button" class="pop-item" data-url="http://localhost:4321">
+        <span>Astro Dev Server</span>
+        <span class="pop-sub">:4321</span>
+      </button>
+      <button type="button" class="pop-item" data-url="http://localhost:8080">
+        <span>Local Server</span>
+        <span class="pop-sub">:8080</span>
+      </button>
+      <form class="port-form" id="portForm">
+        <input class="port-input" id="customPort" type="number" min="1" max="65535" placeholder="Custom port..." />
+        <button type="submit" class="port-go">Open</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Device Stage -->
+  <div class="stage" id="stage">
+    <div class="device-col" id="deviceCol">
+      <div class="device-frame" id="deviceFrame">
+        <div class="screen" id="screen">
+          <div id="cutout" class="dynamic-island"><div class="island-lens"></div></div>
+          <div class="status-bar" id="statusBar">
+            <span id="clock">21:16</span>
+            <div class="status-icons" aria-label="Signal, Wi-Fi, and Battery">
+              <svg width="17" height="12" viewBox="0 0 17 12" fill="currentColor" aria-hidden="true">
+                <rect x="0" y="7.8" width="3" height="4.2" rx="0.9" />
+                <rect x="4.5" y="5.4" width="3" height="6.6" rx="0.9" />
+                <rect x="9" y="3" width="3" height="9" rx="0.9" />
+                <rect x="13.5" y="0.6" width="3" height="11.4" rx="0.9" />
+              </svg>
+              <svg width="16" height="12" viewBox="0 0 16 12" fill="none" aria-hidden="true">
+                <path d="M1.2 4.1C4.95 0.85 11.05 0.85 14.8 4.1" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" />
+                <path d="M3.7 6.8C6.1 4.75 9.9 4.75 12.3 6.8" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" />
+                <path d="M6.2 9.4C7.25 8.5 8.75 8.5 9.8 9.4" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" />
+                <circle cx="8" cy="10.9" r="1.1" fill="currentColor" />
+              </svg>
+              <svg width="25" height="12" viewBox="0 0 25 12" fill="none" aria-hidden="true">
+                <rect x="0.75" y="1" width="21" height="10" rx="2.8" stroke="currentColor" stroke-opacity="0.38" stroke-width="1.2" />
+                <rect x="2.4" y="2.65" width="17.7" height="6.7" rx="1.4" fill="currentColor" />
+                <path d="M23.2 4.2V7.8C24.05 7.45 24.5 6.8 24.5 6C24.5 5.2 24.05 4.55 23.2 4.2Z" fill="currentColor" fill-opacity="0.45" />
+              </svg>
+            </div>
+          </div>
+
+          <div class="viewport-area">
+            <iframe id="frame" allow="clipboard-read; clipboard-write"></iframe>
+            <div class="standby visible" id="standby">
+              <svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <rect x="10" y="10" width="26" height="44" rx="6" transform="rotate(-10 10 10)" fill="#7c3aed" stroke="#4c1d95" stroke-width="2" />
+                <rect x="14.5" y="16" width="17" height="12" rx="2.5" transform="rotate(-10 14.5 16)" fill="#c4b5fd" />
+                <rect x="17" y="31" width="15" height="3.5" rx="1.5" transform="rotate(-10 17 31)" fill="#ddd6fe" />
+                <rect x="18" y="37" width="11" height="3.5" rx="1.5" transform="rotate(-10 18 37)" fill="#a78bfa" />
+                <rect x="30" y="12" width="25" height="42" rx="6" transform="rotate(10 30 12)" fill="#8b5cf6" stroke="#4c1d95" stroke-width="2" />
+                <rect x="33.5" y="19" width="17" height="8" rx="2" transform="rotate(10 33.5 19)" fill="#ede9fe" />
+                <rect x="32" y="30" width="16" height="14" rx="2.5" transform="rotate(10 32 30)" fill="#c4b5fd" />
+              </svg>
+              <div class="standby-title">Mobile Preview</div>
+              <div class="standby-sub">Ready to Preview</div>
+              <div class="standby-hint">
+                Click the gear icon to pick a local port, or type any URL in the address bar above.
+              </div>
+              <div class="standby-actions">
+                <button type="button" class="standby-chip" data-url="http://localhost:3000">localhost:3000</button>
+                <button type="button" class="standby-chip" data-url="http://localhost:5173">localhost:5173</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="home-bar" id="homeBar"></div>
+        </div>
+      </div>
+      <div class="dim-caption" id="dimCaption">393x852</div>
+    </div>
+  </div>
+
+  <script>
+    const DEVICES = {
+      iphone16:   { name: "iPhone 16",         w: 393, h: 852, radius: 52, screenRadius: 43, cutout: "island", homeBar: true },
+      iphone16p:  { name: "iPhone 16 Pro",     w: 402, h: 874, radius: 54, screenRadius: 44, cutout: "island", homeBar: true },
+      iphone15pm: { name: "iPhone 15 Pro Max", w: 430, h: 932, radius: 56, screenRadius: 46, cutout: "island", homeBar: true },
+      iphone14:   { name: "iPhone 14",         w: 390, h: 844, radius: 48, screenRadius: 39, cutout: "notch",  homeBar: true },
+      iphonese:   { name: "iPhone SE",         w: 375, h: 667, radius: 34, screenRadius: 12, cutout: "none",   homeBar: false },
+      s24u:       { name: "Galaxy S24 Ultra",  w: 412, h: 915, radius: 14, screenRadius: 8,  cutout: "punch",  homeBar: true },
+      pixel9p:    { name: "Pixel 9 Pro",       w: 412, h: 915, radius: 44, screenRadius: 35, cutout: "punch",  homeBar: true },
+      ipadmini:   { name: "iPad Mini",         w: 744, h: 1133, radius: 30, screenRadius: 20, cutout: "none",  homeBar: true },
+    };
+
+    const urlForm = document.getElementById("urlForm");
+    const urlInput = document.getElementById("urlInput");
+    const frame = document.getElementById("frame");
+    const standby = document.getElementById("standby");
+    const deviceSelect = document.getElementById("deviceSelect");
+    const zoomSelect = document.getElementById("zoomSelect");
+    const deviceFrame = document.getElementById("deviceFrame");
+    const deviceCol = document.getElementById("deviceCol");
+    const screenEl = document.getElementById("screen");
+    const cutout = document.getElementById("cutout");
+    const homeBar = document.getElementById("homeBar");
+    const stage = document.getElementById("stage");
+    const dimCaption = document.getElementById("dimCaption");
+    const backBtn = document.getElementById("backBtn");
+    const fwdBtn = document.getElementById("fwdBtn");
+    const globeBtn = document.getElementById("globeBtn");
+    const gearBtn = document.getElementById("gearBtn");
+    const globePop = document.getElementById("globePop");
+    const gearPop = document.getElementById("gearPop");
+    const bookmarkList = document.getElementById("bookmarkList");
+    const saveBookmarkBtn = document.getElementById("saveBookmarkBtn");
+
+    let landscape = false;
+    let historyStack = [];
+    let historyIdx = -1;
+    let poweredOn = false;
+
+    function updateClock() {
+      const now = new Date();
+      document.getElementById("clock").textContent =
+        String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
+    }
+    updateClock();
+    setInterval(updateClock, 20000);
+
+    function loadBookmarks() {
+      try {
+        const raw = localStorage.getItem("mp_bookmarks");
+        return raw ? JSON.parse(raw) : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveBookmarks(list) {
+      try { localStorage.setItem("mp_bookmarks", JSON.stringify(list)); } catch {}
+    }
+
+    function renderBookmarks() {
+      const list = loadBookmarks();
+      bookmarkList.innerHTML = "";
+      if (!list.length) {
+        bookmarkList.innerHTML = '<div class="pop-empty">No saved URLs yet. Open a site and click below to bookmark it.</div>';
+        return;
+      }
+      list.forEach((url) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pop-item";
+        let host = url;
+        try { host = new URL(url).host; } catch {}
+        btn.innerHTML = "<span>" + host + '</span><span class="pop-sub">Open</span>';
+        btn.addEventListener("click", () => navigate(url, true));
+        bookmarkList.appendChild(btn);
+      });
+    }
+
+    function closePopovers() {
+      globePop.classList.remove("open");
+      gearPop.classList.remove("open");
+      globeBtn.classList.remove("active");
+      gearBtn.classList.remove("active");
+    }
+
+    function updateNavButtons() {
+      backBtn.disabled = historyIdx <= 0;
+      fwdBtn.disabled = historyIdx >= historyStack.length - 1;
+    }
+
+    function normalizeTarget(raw) {
+      const v = raw.trim();
+      if (!v) return "";
+      if (/^\d{2,5}$/.test(v)) return "http://localhost:" + v;
+      if (v.startsWith("/")) {
+        const cur = historyStack[historyIdx] || "http://localhost:3000";
+        try {
+          return new URL(v, cur).toString();
+        } catch {
+          return "http://localhost:3000" + v;
+        }
+      }
+      if (/^localhost(:\d+)?/i.test(v) || /^127\.0\.0\.1/.test(v)) return "http://" + v;
+      if (!/^https?:\/\//i.test(v)) return "https://" + v;
+      return v;
+    }
+
+    function navigate(raw, pushHistory = true) {
+      const target = normalizeTarget(raw);
+      if (!target) {
+        setStandby(true);
+        return;
+      }
+      poweredOn = true;
+      standby.classList.remove("visible");
+      frame.src = target;
+      urlInput.value = target;
+      try { localStorage.setItem("mp_last_url", target); } catch {}
+      if (pushHistory && historyStack[historyIdx] !== target) {
+        historyStack = historyStack.slice(0, historyIdx + 1);
+        historyStack.push(target);
+        historyIdx = historyStack.length - 1;
+      }
+      updateNavButtons();
+      closePopovers();
+    }
+
+    function setStandby(on) {
+      poweredOn = !on;
+      if (on) {
+        standby.classList.add("visible");
+        frame.removeAttribute("src");
+        urlInput.value = "";
+      } else {
+        const last = historyStack[historyIdx];
+        if (last) navigate(last, false);
+      }
+    }
+
+    function applyDevice() {
+      const d = DEVICES[deviceSelect.value] || DEVICES.iphone16;
+      const w = landscape ? d.h : d.w;
+      const h = landscape ? d.w : d.h;
+
+      deviceFrame.style.width = (w + 24) + "px";
+      deviceFrame.style.height = (h + 24) + "px";
+      deviceFrame.style.borderRadius = d.radius + "px";
+      screenEl.style.borderRadius = d.screenRadius + "px";
+
+      cutout.className = "";
+      cutout.innerHTML = "";
+      if (!landscape) {
+        if (d.cutout === "island") {
+          cutout.className = "dynamic-island";
+          cutout.innerHTML = '<div class="island-lens"></div>';
+        } else if (d.cutout === "notch") {
+          cutout.className = "notch";
+        } else if (d.cutout === "punch") {
+          cutout.className = "punch-hole";
+        }
+      }
+      homeBar.style.display = d.homeBar ? "block" : "none";
+      dimCaption.textContent = w + "x" + h;
+
+      fitScale(w + 24, h + 50);
+    }
+
+    function fitScale(fw, fh) {
+      const mode = zoomSelect.value;
+      if (mode !== "auto") {
+        deviceCol.style.transform = "scale(" + (Number(mode) / 100) + ")";
+        return;
+      }
+      const availW = Math.max(200, stage.clientWidth - 28);
+      const availH = Math.max(200, stage.clientHeight - 24);
+      const scale = Math.min(1, availW / fw, availH / fh);
+      deviceCol.style.transform = "scale(" + scale.toFixed(3) + ")";
+    }
+
+    urlForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      navigate(urlInput.value, true);
+    });
+
+    backBtn.addEventListener("click", () => {
+      if (historyIdx > 0) {
+        historyIdx--;
+        navigate(historyStack[historyIdx], false);
+      }
+    });
+
+    fwdBtn.addEventListener("click", () => {
+      if (historyIdx < historyStack.length - 1) {
+        historyIdx++;
+        navigate(historyStack[historyIdx], false);
+      }
+    });
+
+    document.getElementById("reloadBtn").addEventListener("click", () => {
+      if (poweredOn && frame.src) frame.src = frame.src;
+    });
+
+    document.getElementById("rotateBtn").addEventListener("click", () => {
+      landscape = !landscape;
+      applyDevice();
+    });
+
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      document.body.classList.toggle("light-canvas");
+    });
+
+    document.getElementById("powerBtn").addEventListener("click", () => {
+      setStandby(poweredOn);
+    });
+
+    globeBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const willOpen = !globePop.classList.contains("open");
+      closePopovers();
+      if (willOpen) {
+        renderBookmarks();
+        globePop.classList.add("open");
+        globeBtn.classList.add("active");
+      }
+    });
+
+    saveBookmarkBtn.addEventListener("click", () => {
+      const cur = urlInput.value.trim();
+      if (!cur) return;
+      const target = normalizeTarget(cur);
+      const list = loadBookmarks().filter((u) => u !== target);
+      list.unshift(target);
+      saveBookmarks(list.slice(0, 12));
+      renderBookmarks();
+    });
+
+    gearBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const willOpen = !gearPop.classList.contains("open");
+      closePopovers();
+      if (willOpen) {
+        gearPop.classList.add("open");
+        gearBtn.classList.add("active");
+      }
+    });
+
+    document.getElementById("portForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const p = document.getElementById("customPort").value.trim();
+      if (p) navigate("http://localhost:" + p, true);
+    });
+
+    document.querySelectorAll("[data-url]").forEach((btn) => {
+      btn.addEventListener("click", () => navigate(btn.getAttribute("data-url"), true));
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!globePop.contains(e.target) && !gearPop.contains(e.target)) closePopovers();
+    });
+
+    deviceSelect.addEventListener("change", applyDevice);
+    zoomSelect.addEventListener("change", applyDevice);
+    window.addEventListener("resize", applyDevice);
+
+    applyDevice();
+    renderBookmarks();
+    try {
+      const saved = localStorage.getItem("mp_last_url");
+      if (saved) navigate(saved, true);
+    } catch {}
+  </script>
+</body>
+</html>
