@@ -1,7 +1,7 @@
 {
   "name": "mobile-preview",
-  "version": "1.1.0",
-  "description": "Live mobile device frame previewer (iPhone 16, iPhone 15 Pro Max with Dynamic Island, Galaxy S24 Ultra, Pixel 9 Pro, iPad Mini) for the Antigravity desktop app side pane.",
+  "version": "1.2.0",
+  "description": "Live mobile device frame previewer (iPhone 16 series, Samsung Galaxy S24/A55/Z Flip 6/Tab S9, Google Pixel 9/8 series, iPad Mini) with bookmarks and URL privacy toggle.",
   "keywords": [
     "antigravity",
     "antigravity-plugin",
