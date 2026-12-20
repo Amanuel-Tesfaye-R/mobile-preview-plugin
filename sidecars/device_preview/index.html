@@ -560,9 +560,18 @@
           <option value="iphone15pm">iPhone 15 Pro Max</option>
           <option value="iphone14">iPhone 14</option>
           <option value="iphonese">iPhone SE</option>
+          <option value="s24">Galaxy S24</option>
+          <option value="s24p">Galaxy S24+</option>
           <option value="s24u">Galaxy S24 Ultra</option>
+          <option value="a55">Galaxy A55</option>
+          <option value="zflip6">Galaxy Z Flip 6</option>
+          <option value="pixel9">Pixel 9</option>
           <option value="pixel9p">Pixel 9 Pro</option>
+          <option value="pixel9pxl">Pixel 9 Pro XL</option>
+          <option value="pixel8a">Pixel 8a</option>
+          <option value="pixel8">Pixel 8</option>
           <option value="ipadmini">iPad Mini</option>
+          <option value="tabs9">Galaxy Tab S9</option>
         </select>
         <svg class="chev" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
       </div>
@@ -767,14 +776,23 @@
 
   <script>
     const DEVICES = {
-      iphone16:   { name: "iPhone 16",         w: 393, h: 852, radius: 52, screenRadius: 43, cutout: "island", homeBar: true },
-      iphone16p:  { name: "iPhone 16 Pro",     w: 402, h: 874, radius: 54, screenRadius: 44, cutout: "island", homeBar: true },
-      iphone15pm: { name: "iPhone 15 Pro Max", w: 430, h: 932, radius: 56, screenRadius: 46, cutout: "island", homeBar: true },
-      iphone14:   { name: "iPhone 14",         w: 390, h: 844, radius: 48, screenRadius: 39, cutout: "notch",  homeBar: true },
-      iphonese:   { name: "iPhone SE",         w: 375, h: 667, radius: 34, screenRadius: 12, cutout: "none",   homeBar: false },
-      s24u:       { name: "Galaxy S24 Ultra",  w: 412, h: 915, radius: 14, screenRadius: 8,  cutout: "punch",  homeBar: true },
-      pixel9p:    { name: "Pixel 9 Pro",       w: 412, h: 915, radius: 44, screenRadius: 35, cutout: "punch",  homeBar: true },
-      ipadmini:   { name: "iPad Mini",         w: 744, h: 1133, radius: 30, screenRadius: 20, cutout: "none",  homeBar: true },
+      iphone16:   { name: "iPhone 16",         w: 393, h: 852,  radius: 52, screenRadius: 43, cutout: "island", homeBar: true },
+      iphone16p:  { name: "iPhone 16 Pro",     w: 402, h: 874,  radius: 54, screenRadius: 44, cutout: "island", homeBar: true },
+      iphone15pm: { name: "iPhone 15 Pro Max", w: 430, h: 932,  radius: 56, screenRadius: 46, cutout: "island", homeBar: true },
+      iphone14:   { name: "iPhone 14",         w: 390, h: 844,  radius: 48, screenRadius: 39, cutout: "notch",  homeBar: true },
+      iphonese:   { name: "iPhone SE",         w: 375, h: 667,  radius: 34, screenRadius: 12, cutout: "none",   homeBar: false },
+      s24:        { name: "Galaxy S24",        w: 360, h: 780,  radius: 38, screenRadius: 30, cutout: "punch",  homeBar: true },
+      s24p:       { name: "Galaxy S24+",       w: 384, h: 832,  radius: 40, screenRadius: 32, cutout: "punch",  homeBar: true },
+      s24u:       { name: "Galaxy S24 Ultra",  w: 412, h: 915,  radius: 14, screenRadius: 8,  cutout: "punch",  homeBar: true },
+      a55:        { name: "Galaxy A55",        w: 384, h: 854,  radius: 36, screenRadius: 28, cutout: "punch",  homeBar: true },
+      zflip6:     { name: "Galaxy Z Flip 6",   w: 412, h: 1004, radius: 38, screenRadius: 30, cutout: "punch",  homeBar: true },
+      pixel9:     { name: "Pixel 9",           w: 412, h: 915,  radius: 44, screenRadius: 35, cutout: "punch",  homeBar: true },
+      pixel9p:    { name: "Pixel 9 Pro",       w: 412, h: 915,  radius: 44, screenRadius: 35, cutout: "punch",  homeBar: true },
+      pixel9pxl:  { name: "Pixel 9 Pro XL",    w: 448, h: 998,  radius: 46, screenRadius: 36, cutout: "punch",  homeBar: true },
+      pixel8a:    { name: "Pixel 8a",          w: 412, h: 915,  radius: 42, screenRadius: 33, cutout: "punch",  homeBar: true },
+      pixel8:     { name: "Pixel 8",           w: 412, h: 915,  radius: 42, screenRadius: 33, cutout: "punch",  homeBar: true },
+      ipadmini:   { name: "iPad Mini",         w: 744, h: 1133, radius: 30, screenRadius: 20, cutout: "none",   homeBar: true },
+      tabs9:      { name: "Galaxy Tab S9",     w: 800, h: 1280, radius: 26, screenRadius: 18, cutout: "none",   homeBar: true },
     };
 
     const urlForm = document.getElementById("urlForm");
